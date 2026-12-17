@@ -1,0 +1,28 @@
+CREATE DATABASE IF NOT EXISTS latihan_oop;
+USE latihan_oop;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    email VARCHAR(120) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS kategori (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama_kategori VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS artikel (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    judul VARCHAR(200) NOT NULL,
+    kategori VARCHAR(100) NOT NULL DEFAULT 'Umum',
+    status VARCHAR(50) NOT NULL DEFAULT 'Draft',
+    tag VARCHAR(150) DEFAULT '',
+    isi TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO kategori (nama_kategori) VALUES
+('Teknologi'),
+('Pemrograman'),
+('Umum');
